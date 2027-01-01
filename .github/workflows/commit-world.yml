@@ -1,0 +1,30 @@
+# Render ch-lyu's contribution calendar and publish the images to the world branch.
+name: commit-world
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/commit-world.yml"
+  schedule:
+    - cron: "17 3 * * *"   # once a day; 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: ch-lyu/commit-world@main
+        with:
+          themes: harbor,neon
+          night: "true"
+
+      # publish the images to their own branch so main stays clean
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: commit-world
+          publish_branch: world
