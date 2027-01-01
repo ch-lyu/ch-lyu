@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: ch-lyu/commit-world@main
         with:
-          themes: harbor,neon
+          themes: tokyo
           night: "true"
 
       # publish the images to their own branch so main stays clean
